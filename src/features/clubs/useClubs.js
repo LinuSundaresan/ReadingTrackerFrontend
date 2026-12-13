@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
-import { apiRequest } from '../../services/apiClient.js';
+import { apiRequest, resolveSocketUrl } from '../../services/apiClient.js';
 import { getAccessToken } from '../../services/tokenMemory.js';
 import { useAuthStatus } from '../auth/useAuth.js';
 
@@ -370,7 +370,7 @@ export function useReadingRoomSocket(activeRoomId) {
     const token = getAccessToken();
     if (!token) return undefined;
 
-    const socket = io('/', {
+    const socket = io(resolveSocketUrl(), {
       auth: { token },
       transports: ['websocket', 'polling'],
       reconnection: true,

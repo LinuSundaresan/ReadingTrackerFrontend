@@ -1,6 +1,64 @@
 import { clearAccessToken, getAccessToken, setAccessToken } from './tokenMemory.js';
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api/v1').replace(/\/$/, '');
+function stripTrailingSlashes(value) {
+  return value.trim().replace(/\/+$/, '');
+}
+
+function extractOrigin(urlString) {
+  if (!/^https?:\/\//i.test(urlString)) {
+    return null;
+  }
+  try {
+    return new URL(urlString).origin;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Resolve the REST API base URL (`/api/v1`) from Vite environment config.
+ * Prefers `VITE_API_URL` (server origin, e.g. `https://example.onrender.com`),
+ * then `VITE_API_BASE_URL`, falling back to `/api/v1` for the local Vite proxy.
+ * @param {Record<string, string | undefined>} [env]
+ */
+export function resolveApiBaseUrl(env = import.meta.env) {
+  const rawServerUrl =
+    typeof env?.VITE_API_URL === 'string' ? stripTrailingSlashes(env.VITE_API_URL) : '';
+  if (rawServerUrl) {
+    return rawServerUrl.endsWith('/api/v1') ? rawServerUrl : `${rawServerUrl}/api/v1`;
+  }
+
+  const rawBaseUrl =
+    typeof env?.VITE_API_BASE_URL === 'string' ? stripTrailingSlashes(env.VITE_API_BASE_URL) : '';
+  if (rawBaseUrl) {
+    return rawBaseUrl;
+  }
+
+  return '/api/v1';
+}
+
+/**
+ * Resolve the Socket.IO server origin from Vite environment config.
+ * Falls back to `'/'` so local Vite dev proxy forwards `/socket.io`.
+ * @param {Record<string, string | undefined>} [env]
+ */
+export function resolveSocketUrl(env = import.meta.env) {
+  const rawServerUrl =
+    typeof env?.VITE_API_URL === 'string' ? stripTrailingSlashes(env.VITE_API_URL) : '';
+  if (rawServerUrl) {
+    return extractOrigin(rawServerUrl) || rawServerUrl.replace(/\/api\/v1$/, '') || '/';
+  }
+
+  const rawBaseUrl =
+    typeof env?.VITE_API_BASE_URL === 'string' ? stripTrailingSlashes(env.VITE_API_BASE_URL) : '';
+  if (rawBaseUrl) {
+    return extractOrigin(rawBaseUrl) || '/';
+  }
+
+  return '/';
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
 
 let refreshPromise = null;
 let onUnauthorizedHandler = null;
