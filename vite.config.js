@@ -6,7 +6,7 @@ const proxyTarget = process.env.VITE_PROXY_TARGET || 'http://localhost:5000';
 
 export default defineConfig({
   plugins: [react()],
-  base: process.env.VITE_BASE_PATH || 'https://github.com/LinuSundaresan/ReadingTrackerFrontend',
+  base: process.env.VITE_BASE_PATH || '/ReadingTrackerFrontend',
   optimizeDeps: {
     include: [
       'react',
