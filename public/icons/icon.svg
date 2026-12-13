@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="Readora Cozy Corner emblem">
+  <rect width="192" height="192" rx="36" fill="#1B3B2B" />
+  <rect x="26" y="34" width="140" height="124" rx="18" fill="#254C38" stroke="#D8C18A" stroke-width="4" />
+  <path d="M52 58h34c10 0 16 6 16 16v62c-5-4-11-6-18-6H52V58zm88 0h-34c-10 0-16 6-16 16v62c5-4 11-6 18-6h32V58z" fill="#F4EFE4" />
+  <path d="M96 70v68" stroke="#8C5E3C" stroke-width="4" stroke-linecap="round" />
+  <circle cx="136" cy="52" r="10" fill="#D8C18A" />
+</svg>

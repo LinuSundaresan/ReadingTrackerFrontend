@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820" fill="none">
+  <!-- Original Readora Cozy Corner Room & Arched Sage Bookcase Backdrop (Created originally for Readora) -->
+  <rect width="1200" height="820" fill="#F6F3EB" />
+  <rect x="0" y="748" width="1200" height="72" fill="#E6D9C3" />
+  <line x1="0" y1="748" x2="1200" y2="748" stroke="#CBB798" stroke-width="3" />
+  <!-- Plaster wall wainscot trim -->
+  <line x1="0" y1="620" x2="1200" y2="620" stroke="#E4DEC9" stroke-width="2" />
+  <!-- Arched Oak Trim & Sage Alcove -->
+  <path d="M120 748 V210 C120 96 260 32 600 32 C940 32 1080 96 1080 210 V748 Z" fill="#8C6239" />
+  <path d="M144 748 V218 C144 114 276 56 600 56 C924 56 1056 114 1056 218 V748 Z" fill="#2D5140" />
+  <path d="M162 748 V224 C162 128 288 74 600 74 C912 74 1038 128 1038 224 V748 Z" fill="#BBC2B8" fill-opacity="0.28" />
+  <!-- Base plinth -->
+  <rect x="108" y="724" width="984" height="32" rx="6" fill="#734E2B" />
+  <rect x="116" y="728" width="968" height="8" rx="3" fill="#A67A4F" fill-opacity="0.45" />
+</svg>

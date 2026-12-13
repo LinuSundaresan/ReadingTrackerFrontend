@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 120" width="96" height="120" fill="none">
+  <!-- Original Readora Cozy Corner Brass Reading Lamp SVG -->
+  <ellipse cx="48" cy="110" rx="22" ry="6" fill="#B5934D" stroke="#7B612B" stroke-width="2" />
+  <rect x="44" y="54" width="8" height="54" rx="3" fill="#D8C18A" stroke="#8E7238" stroke-width="2" />
+  <path d="M26 56 L36 22 H60 L70 56 Z" fill="#F4E2B6" stroke="#B5934D" stroke-width="2.5" />
+  <ellipse cx="48" cy="56" rx="18" ry="4" fill="#FFF7DE" fill-opacity="0.7" />
+</svg>

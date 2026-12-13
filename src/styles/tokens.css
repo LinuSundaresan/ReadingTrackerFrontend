@@ -1,0 +1,131 @@
+:root {
+  /* Core Readora Cozy Corner Palette */
+  --color-ivory: #f6f3eb;
+  --color-ivory-elevated: #fcfaf4;
+  --color-plaster: #efeadd;
+  --color-forest: #2d5140;
+  --color-forest-hover: #244234;
+  --color-sage: #bbc2b8;
+  --color-sage-soft: #e3e7e0;
+  --color-gold: #d8c18a;
+  --color-oak: #8c6239;
+  --color-ink: #263d30;
+  --color-ink-muted: #4a5f53;
+  --color-border: #d4d0c5;
+  --color-focus-ring: #7c580f;
+
+  /* Surfaces & Navigation */
+  --surface-canvas: var(--color-ivory);
+  --surface-card: var(--color-ivory-elevated);
+  --surface-sidebar: #263d30;
+  --surface-header: var(--color-forest);
+  --surface-bottom-nav: var(--color-ivory-elevated);
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-ink-muted);
+  --text-on-forest: #f6f3eb;
+
+  /* Typography */
+  --font-serif: Georgia, 'Noto Serif Malayalam', 'Palatino Linotype', 'Book Antiqua', serif;
+  --font-sans: system-ui, -apple-system, 'Noto Sans Malayalam', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Spacing & Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+
+  /* Motion */
+  --motion-duration: 180ms;
+  --shadow-soft: 0 6px 24px rgba(38, 61, 48, 0.08);
+}
+
+:root[data-theme='dark'] {
+  --surface-canvas: #16201b;
+  --surface-card: #1e2b24;
+  --surface-sidebar: #111915;
+  --surface-header: #1a2921;
+  --surface-bottom-nav: #1b2721;
+  --text-primary: #f4efe4;
+  --text-secondary: #c5cec6;
+  --text-on-forest: #f4efe4;
+  --color-border: #2e4036;
+  --color-sage-soft: #26382f;
+  --color-plaster: #213028;
+  --color-focus-ring: #d8c18a;
+  --shadow-soft: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration: 0.01ms;
+  }
+}
+
+:root[data-reduced-motion='reduce'] {
+  --motion-duration: 0.01ms;
+}
+
+@keyframes readoraRainFall {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -32px 128px;
+  }
+}
+
+@keyframes readoraFireflyFloat {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0px);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translateY(-6px);
+  }
+}
+
+.readora-weather-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.readora-weather-rain {
+  background-image: repeating-linear-gradient(
+    -75deg,
+    rgba(216, 232, 240, 0.24) 0px,
+    rgba(216, 232, 240, 0.24) 1px,
+    transparent 1px,
+    transparent 24px
+  );
+  background-size: 64px 128px;
+  animation: readoraRainFall 1.1s linear infinite;
+}
+
+.readora-weather-fireflies {
+  background-image:
+    radial-gradient(circle at 18% 28%, rgba(246, 213, 122, 0.7) 2px, transparent 5px),
+    radial-gradient(circle at 76% 34%, rgba(246, 213, 122, 0.65) 2px, transparent 6px),
+    radial-gradient(circle at 38% 72%, rgba(246, 213, 122, 0.55) 2px, transparent 5px),
+    radial-gradient(circle at 84% 68%, rgba(246, 213, 122, 0.6) 2px, transparent 6px);
+  animation: readoraFireflyFloat 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .readora-weather-rain,
+  .readora-weather-fireflies {
+    animation: none !important;
+  }
+}
+
+:root[data-reduced-motion='reduce'] .readora-weather-rain,
+:root[data-reduced-motion='reduce'] .readora-weather-fireflies {
+  animation: none !important;
+}
