@@ -6,6 +6,7 @@ const proxyTarget = process.env.VITE_PROXY_TARGET || 'http://localhost:5000';
 
 export default defineConfig({
   plugins: [react()],
+  base: process.env.VITE_BASE_PATH || '/',
   optimizeDeps: {
     include: [
       'react',
